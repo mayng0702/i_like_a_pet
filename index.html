@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>📖 I'd Like A Pet 電子故事書</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;overflow-x:hidden}
+body{background:#FFE9F0;min-height:100vh;padding:10px;padding-bottom:20px}
+.wrap{width:100%;max-width:480px;margin:0 auto}
+.top{background:#FF5A8A;color:#fff;border-radius:18px;padding:12px;text-align:center}
+.top h1{font-size:clamp(18px,5vw,22px)}
+.top p{font-size:12px;opacity:.9;margin-top:3px}
+.progress{height:8px;background:#FFD6E0;border-radius:999px;margin:10px 0;overflow:hidden}
+.progress i{display:block;height:100%;background:#FFD93D;width:16%;transition:.3s}
+.book{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12);min-height:560px;display:flex;flex-direction:column}
+.cover{background:#E93A4A;padding:16px;text-align:center;color:#fff}
+.cover .animals{font-size:64px;line-height:1.1;letter-spacing:4px}
+.cover h2{font-size:34px;line-height:1.15;margin:10px 0}
+.cover h2 span{color:#FFD93D}
+.cover p{font-size:13px;opacity:.95}
+.page{padding:16px;display:none}
+.page.show{display:block}
+.animal-box{border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}
+.animal-box .big{font-size:88px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.animal-box h3{font-size:30px;letter-spacing:2px;margin-top:6px}
+.animal-box small{font-size:13px;color:#666}
+.story{background:#FFF8E1;border-radius:14px;padding:14px;text-align:center;line-height:1.9}
+.story .line{font-size:clamp(17px,4.8vw,21px);font-weight:700;color:#333}
+.story .line.hl{background:#FFD93D;border-radius:8px}
+.story .kw{color:#FF5A8A}
+.zh{font-size:13px;color:#888;margin:8px 0 2px;text-align:center;line-height:1.6}
+.word{cursor:pointer;border-bottom:2px dotted #FF5A8A}
+.word:active{background:#FFD93D}
+.vocab{display:flex;gap:8px;margin-top:12px}
+.vocab button{flex:1;border:0;border-radius:12px;padding:10px 4px;background:#F0F0FF;font-weight:800;font-size:12px;cursor:pointer;line-height:1.5}
+.vocab button b{display:block;font-size:15px;color:#5B5BD6}
+.vocab button span{font-size:11px;color:#888;font-weight:400}
+.btns{display:flex;gap:8px;padding:12px 16px;background:#fff}
+.btns button{flex:1;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:14px;cursor:pointer}
+.prev{background:#EEE}.next{background:#FF5A8A;color:#fff}.read{background:#FFD93D}
+.quiz{background:#E8F7FF;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.quiz h4{font-size:16px}
+.quiz button{border:0;background:#fff;border-radius:999px;padding:10px 14px;margin:6px 4px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.quiz button.ok{background:#7ED957}
+.quiz button.no{background:#FF9999}
+.mini{font-size:12px;color:#999;text-align:center;margin:8px 0;line-height:1.5}
+.teacher{background:#F8F8FF;border-radius:14px;padding:12px;margin-top:10px;font-size:12px;color:#555;line-height:1.7}
+.teacher b{color:#5B5BD6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>📖 I'd Like A Pet</h1><p>我想養一隻寵物 · 學英文故事書 · 㩒字即有聲</p></div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="book" id="book"></div>
+
+<div class="btns">
+  <button class="prev" onclick="go(-1)">← 上一頁</button>
+  <button class="read" onclick="readPage()">🔊 讀呢頁</button>
+  <button class="next" onclick="go(1)">下一頁 →</button>
+</div>
+<p class="mini">💡 家長貼士：先俾小朋友估下係咩動物，再㩒圖聽讀音。<br>每頁嘅英文㩒一下，就會逐個字讀出嚟。</p>
+</div>
+
+<script>
+var PAGES=[
+{id:'cover',bg:'#E93A4A',title:"I'd Like<br>A <span>Pet</span>",sub:'我想養一隻寵物',emoji:'🐘🐰🐵🦁',desc:'有大笨象、兔仔、馬騮、獅子，<br>今日你想養邊一隻？',extra:'cover'},
+{id:'monkey',animal:'MONKEY',cn:'馬騮',emoji:'🐵',bg:'#D6EAF8',color:'#8E6B3E',lines:[
+ ['I’d like a pet','我想養一隻寵物'],
+ ['What will it be?','會係咩嚟㗎？'],
+ ['A fun bouncing MONKEY','一隻鍾意跳嚟跳去、好搞笑嘅馬騮'],
+ ['who will giggle with me!','會同我一齊哈哈笑！']
+],vocab:[['bouncing','跳嚟跳去','bounce'],['giggle','哈哈笑','giggle'],['fun','好玩','fun']],quizQ:'邊隻動物會 giggle 同你笑？',quiz:['🐵 Monkey','🐰 Rabbit','🦁 Lion'],quizAns:0,teacher:'教：bouncing = 彈下彈下，叫小朋友企起身一齊跳 3 下。giggle = 細聲笑，同 laugh 唔同，係忍唔住嗰種笑。'},
+{id:'rabbit',animal:'RABBIT',cn:'兔仔',emoji:'🐰',bg:'#E8D9FF',color:'#6C4EB0',lines:[
+ ['I’d like a pet','我想養一隻寵物'],
+ ['What will it be?','會係咩嚟㗎？'],
+ ['A soft furry RABBIT','一隻軟綿綿、毛茸茸嘅兔仔'],
+ ['who will cuddle with me!','會同我攬攬！']
+],vocab:[['soft','軟綿綿','soft'],['furry','毛茸茸','furry'],['cuddle','攬攬','cuddle']],quizQ:'邊隻動物係 soft 同 furry？',quiz:['🐘 Elephant','🐰 Rabbit','🐵 Monkey'],quizAns:1,teacher:'教：soft 摸落去好軟，furry 有好多毛。可以摸下毛公仔，話：It is soft and furry!'},
+{id:'lion',animal:'LION',cn:'獅子',emoji:'🦁',bg:'#FFE4B5',color:'#B35A00',lines:[
+ ['I’d like a pet','我想養一隻寵物'],
+ ['What will it be?','會係咩嚟㗎？'],
+ ['A brave little LION','一隻細細隻但好勇敢嘅獅子'],
+ ['that plays chase with me!','會同我玩追逐遊戲！']
+],vocab:[['brave','勇敢','brave'],['chase','追逐','chase'],['little','細細隻','little']],quizQ:'邊隻動物會同你玩 chase？',quiz:['🐰 Rabbit','🐘 Elephant','🦁 Lion'],quizAns:2,teacher:'教：brave = 唔怕。唔係大隻先叫勇敢，細細隻都可以好 brave。chase = 追，家長可以同小朋友玩 chase game。'},
+{id:'elephant',animal:'ELEPHANT',cn:'大笨象',emoji:'🐘',bg:'#D3EFFF',color:'#2A6FA1',lines:[
+ ['I’d like a pet','我想養一隻寵物'],
+ ['What will it be?','會係咩嚟㗎？'],
+ ['A small baby ELEPHANT','一隻細細隻嘅 BB 大笨象'],
+ ['that will play with me!','會同我一齊玩！']
+],vocab:[['baby','BB','baby'],['small','細細隻','small'],['play','玩','play']],quizQ:'邊隻係 small baby ELEPHANT？',quiz:['🐘 Elephant','🐵 Monkey','🦁 Lion'],quizAns:0,teacher:'教：baby 唔止係 BB 人，動物 BB 都叫 baby。small = 細，呢隻 elephant 雖然大，但呢隻係 baby，所以係 small。'},
+{id:'end',animal:'MY FAVOURITE PET',cn:'我最鍾意嘅寵物',emoji:'🐵🐰🦁🐘',bg:'#FFD6E8',color:'#FF5A8A',lines:[
+ ['I’d like a pet','我想養一隻寵物'],
+ ['What will it be?','你揀咗邊隻？'],
+ ['I love them all!','我全部都鍾意！'],
+ ['Which one do YOU like?','你最鍾意邊一隻？']
+],vocab:[['love','鍾意','love'],['all','全部','all'],['you','你','you']],quizQ:'你最鍾意邊一隻寵物？',quiz:['🐵 Monkey','🐰 Rabbit','🦁 Lion','🐘 Elephant'],quizAns:-1,teacher:'完咗之後，問小朋友：Which pet do you like? 引導佢答：I like the monkey / rabbit / lion / elephant!'}
+];
+var idx=0;
+function say(text,rate){
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=rate||0.85; u.pitch=1.1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function wordBtn(w){
+  return '<span class="word" onclick="say(\''+w.replace(/'/g,"\\'")+'\');event.stopPropagation()">'+w+'</span>';
+}
+function render(){
+  var p=PAGES[idx];
+  document.getElementById('bar').style.width=((idx+1)/PAGES.length*100)+'%';
+  var h='';
+  if(p.id==='cover'){
+    h+='<div class="cover"><div class="animals">🐘 🎈<br>🐰 🐵 🦁</div><h2>'+p.title+'</h2><p>'+p.sub+'</p><p style="margin-top:10px;background:#fff;color:#333;border-radius:12px;padding:12px;line-height:1.6">'+p.desc+'</p><p style="margin-top:12px">👆 㩒「下一頁」開始講故事<br>🔊 㩒「讀呢頁」會成個故事讀出嚟</p></div>';
+    h+='<div class="page show" style="text-align:center"><p style="font-size:14px;color:#666;line-height:1.7">呢本布書有 4 隻動物：<br><b>🐵 Monkey 馬騮 · 🐰 Rabbit 兔仔<br>🦁 Lion 獅子 · 🐘 Elephant 大笨象</b><br>每隻都有自己嘅性格同玩法。</p><div style="display:flex;gap:8px;margin-top:12px"><button onclick="goTo(1)" style="flex:1;border:0;background:#FFD93D;border-radius:999px;padding:12px;font-weight:800">🐵 先睇 Monkey</button><button onclick="goTo(2)" style="flex:1;border:0;background:#E8D9FF;border-radius:999px;padding:12px;font-weight:800">🐰 先睇 Rabbit</button></div></div>';
+  }else{
+    var linesHtml='';
+    for(var i=0;i<p.lines.length;i++){
+      var en=p.lines[i][0];
+      var parts=en.split(' ');
+      var enHtml='';
+      for(var j=0;j<parts.length;j++){
+        var clean=parts[j].replace(/[^A-Za-z']/g,'');
+        if(p.animal.indexOf(clean.toUpperCase())>=0 && clean.length>2) enHtml+='<span class="word kw" onclick="say(\''+clean+'\');event.stopPropagation()">'+parts[j]+'</span> ';
+        else if(clean) enHtml+=wordBtn(parts[j])+' ';
+        else enHtml+=parts[j]+' ';
+      }
+      linesHtml+='<div class="line">'+enHtml+'</div><div style="font-size:13px;color:#888;font-weight:400;margin-bottom:6px">'+p.lines[i][1]+'</div>';
+    }
+    var vocabHtml='';
+    for(var v=0;v<p.vocab.length;v++){
+      vocabHtml+='<button onclick="say(\''+p.vocab[v][2]+'\')"><b>'+p.vocab[v][0]+'</b>'+p.vocab[v][1]+'<br><span>🔊 㩒我讀</span></button>';
+    }
+    var quizHtml='';
+    if(p.quiz){
+      quizHtml+='<div class="quiz"><h4>🤔 考下你：'+p.quizQ+'</h4><div id="quizBtns">';
+      for(var q=0;q<p.quiz.length;q++){
+        quizHtml+='<button onclick="checkQuiz('+q+','+p.quizAns+',this)">'+p.quiz[q]+'</button>';
+      }
+      quizHtml+='</div><p id="quizMsg" style="font-size:13px;color:#666;margin-top:6px">㩒一個答案試下！</p></div>';
+    }
+    h+='<div class="page show"><div class="animal-box" style="background:'+p.bg+'"><div class="big">'+p.emoji+'</div><h3 style="color:'+p.color+'">'+p.animal+'</h3><small>'+p.cn+' · 㩒隻動物都有聲 🔊</small></div>';
+    h+='<div class="story" onclick="say(\''+p.animal+'\')">'+linesHtml+'</div>';
+    h+='<p class="zh">👆 㩒上面任何一個英文單字，就會讀返嗰個字。<br>㩒粉紅色大字，係今頁嘅主角！</p>';
+    h+='<div class="vocab">'+vocabHtml+'</div>';
+    h+=quizHtml;
+    h+='<div class="teacher"><b>👩‍🏫 家長點講呢頁：</b><br>'+p.teacher+'</div></div>';
+  }
+  document.getElementById('book').innerHTML=h;
+}
+function go(d){
+  idx+=d;
+  if(idx<0) idx=0;
+  if(idx>=PAGES.length) idx=PAGES.length-1;
+  render();
+  window.scrollTo(0,0);
+}
+function goTo(i){ idx=i; render(); window.scrollTo(0,0); }
+function readPage(){
+  var p=PAGES[idx];
+  if(p.id==='cover'){ say("I would like a pet. What will it be? A monkey, a rabbit, a lion, and an elephant!",0.8); return; }
+  var txt='';
+  for(var i=0;i<p.lines.length;i++) txt+=p.lines[i][0]+'. ';
+  say(txt,0.8);
+  // 逐行 highlight
+  var lines=document.querySelectorAll('.story .line');
+  for(var k=0;k<lines.length;k++){
+    (function(k2){ setTimeout(function(){ for(var j=0;j<lines.length;j++) lines[j].className='line'; if(lines[k2]) lines[k2].className='line hl'; },k2*1800); })(k);
+  }
+}
+function checkQuiz(pick,ans,el){
+  var msg=document.getElementById('quizMsg');
+  if(ans===-1){ el.className='ok'; msg.textContent='💛 好選擇！I like the '+el.textContent+' too!'; say('I like it too!'); return; }
+  if(pick===ans){ el.className='ok'; msg.textContent='🎉 啱晒！叻到爆！'; say('Great job!'); }
+  else{ el.className='no'; msg.textContent='❌ 唔係呢隻，再試下，睇下上面隻動物！'; say('Try again!'); }
+}
+render();
+</script>
+</body>
+</html>
