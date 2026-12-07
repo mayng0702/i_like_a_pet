@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>📖 I'd Like A Pet 終極版</title>
+<title>📖 I'd Like A Pet</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;overflow-x:hidden}
@@ -35,17 +35,11 @@ body{background:#FFE9F0;min-height:100vh;padding:10px;padding-bottom:20px}
 .word{cursor:pointer;border-bottom:2px dotted #FF5A8A}
 .word:active{background:#FFD93D}
 .zh{font-size:13px;color:#888;margin:8px 0 2px;text-align:center;line-height:1.6}
-/* 1. 拼字區 */
 .spell{background:#F0F0FF;border-radius:14px;padding:12px;margin-top:12px;text-align:center}
 .spell .letters{display:flex;justify-content:center;gap:5px;margin:8px 0;flex-wrap:wrap}
 .spell .letters b{width:34px;height:38px;background:#fff;border:2px solid #5B5BD6;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#5B5BD6}
 .spell .letters b.on{background:#FFD93D;transform:scale(1.15)}
 .spell button{border:0;background:#5B5BD6;color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;margin:3px}
-/* 2. 跟讀區 */
-.listen{background:#E8FFF0;border-radius:14px;padding:12px;margin-top:10px;text-align:center}
-.listen button{border:0;background:#FF5A8A;color:#fff;border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}
-.listen .mic{font-size:32px}
-.stars{font-size:24px;margin-top:6px;min-height:28px}
 .vocab{display:flex;gap:8px;margin-top:12px}
 .vocab button{flex:1;border:0;border-radius:12px;padding:10px 4px;background:#FFF0F5;font-weight:800;font-size:12px;cursor:pointer;line-height:1.5}
 .vocab button b{display:block;font-size:15px;color:#5B5BD6}
@@ -59,30 +53,37 @@ body{background:#FFE9F0;min-height:100vh;padding:10px;padding-bottom:20px}
 .teacher{background:#F8F8FF;border-radius:14px;padding:12px;margin-top:10px;font-size:12px;color:#555;line-height:1.7}
 .teacher b{color:#5B5BD6}
 .mini{font-size:12px;color:#999;text-align:center;margin:8px 0;line-height:1.5}
-/* 3. Worksheet 打印區 */
+/* Worksheet - 配對英文字 + 圖畫 */
 .ws{background:#fff;border-radius:16px;padding:14px;margin-top:12px}
-.ws h3{text-align:center;font-size:18px;margin-bottom:4px}
-.ws p{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.ws h3{text-align:center;font-size:18px;margin-bottom:2px}
+.ws .sub{font-size:12px;color:#888;text-align:center;margin-bottom:10px}
+.ws h4{font-size:14px;margin:14px 0 8px;background:#FFD93D;display:inline-block;padding:4px 10px;border-radius:999px}
+.ws p{font-size:12px;color:#888;margin-bottom:8px}
+.match-box{display:flex;gap:8px}
+.match-col{flex:1;display:flex;flex-direction:column;gap:8px}
+.match-item{background:#FFF8E1;border:2px solid #FFE4B5;border-radius:12px;padding:10px;text-align:center;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.match-item .pic{font-size:36px;line-height:1}
+.match-item .dot{width:16px;height:16px;border:2px solid #FF5A8A;border-radius:50%;background:#fff}
+.match-item.word{font-size:18px;font-weight:800;letter-spacing:1px;background:#F0F0FF;border-color:#C5C5FF}
+.match-item.word small{font-size:11px;color:#888;font-weight:400;letter-spacing:0}
 .ws-row{display:flex;align-items:center;gap:8px;background:#FFF8E1;border-radius:12px;padding:10px;margin-bottom:8px}
-.ws-row .e{font-size:32px}
+.ws-row .e{font-size:34px}
 .ws-row .q{flex:1;font-size:13px;line-height:1.5}
-.ws-row .q b{font-size:15px}
-.ws-row input{width:78px;border:2px dashed #FF5A8A;border-radius:8px;padding:8px;text-align:center;font-size:14px;font-weight:800}
-.ws-match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.ws-match div{background:#F0F0FF;border-radius:12px;padding:10px;text-align:center;font-size:13px;line-height:1.6}
-.ws-match b{display:block;font-size:18px}
+.ws-row .q b{font-size:16px;letter-spacing:1px}
+.circle-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.circle-row span{border:2px solid #DDD;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:#fff}
 .printBtn{width:100%;border:0;background:#333;color:#fff;border-radius:999px;padding:13px;font-weight:800;margin-top:10px;cursor:pointer}
 @media print{
   body{background:#fff;padding:0}
-  .top,.tabs,.progress,.btns,.mini,.book,.listen,.spell{display:none!important}
+  .top,.tabs,.progress,.btns,.mini,.book{display:none!important}
   .wrap{max-width:100%}
-  .ws{display:block!important;box-shadow:none}
+  .ws{display:block!important}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><h1>📖 I'd Like A Pet</h1><p>我想養一隻寵物 · 拼字 + 跟讀 + Worksheet 終極版</p></div>
+<div class="top"><h1>📖 I'd Like A Pet</h1><p>我想養一隻寵物 · 講故事 + 拼字 + Worksheet</p></div>
 <div class="tabs">
   <button id="tabStory" class="on" onclick="showTab('story')">📖 講故事</button>
   <button id="tabWS" onclick="showTab('ws')">✏️ 打印 Worksheet</button>
@@ -96,13 +97,13 @@ body{background:#FFE9F0;min-height:100vh;padding:10px;padding-bottom:20px}
     <button class="read" onclick="readPage()">🔊 讀呢頁</button>
     <button class="next" onclick="go(1)">下一頁 →</button>
   </div>
-  <p class="mini">⭐ 跟讀有星星：讀啱 1 次有 ⭐，讀啱 3 次有 ⭐⭐⭐<br>💡 拼字：㩒「逐個字母拼」，會逐個字母讀 + 變黃色</p>
+  <p class="mini">💡 拼字：㩒「逐個字母拼」，會逐個字母讀 + 變黃色</p>
 </div>
 
 <div id="wsTab" style="display:none">
   <div class="ws" id="wsBox"></div>
   <button class="printBtn" onclick="window.print()">🖨️ 打印呢份 Worksheet</button>
-  <p class="mini">打印時只會印 Worksheet，唔會印埋故事書，好慳墨。</p>
+  <p class="mini">打印時只會印 Worksheet，唔會印埋故事書。</p>
 </div>
 </div>
 
@@ -115,14 +116,9 @@ var PAGES=[
 {id:'elephant',animal:'ELEPHANT',cn:'大笨象',emoji:'🐘',bg:'#D3EFFF',color:'#2A6FA1',spell:'ELEPHANT',lines:[['I’d like a pet','我想養一隻寵物'],['What will it be?','會係咩嚟㗎？'],['A small baby ELEPHANT','一隻細細隻嘅 BB 大笨象'],['that will play with me!','會同我一齊玩！']],vocab:[['baby','BB','baby'],['small','細細隻','small'],['play','玩','play']],quizQ:'邊隻係 small baby ELEPHANT？',quiz:['🐘 Elephant','🐵 Monkey','🦁 Lion'],quizAns:0,teacher:'教：baby 唔止係 BB 人，動物 BB 都叫 baby。small = 細，呢隻 elephant 雖然大，但呢隻係 baby，所以係 small。'},
 {id:'end',animal:'MY FAVOURITE PET',cn:'我最鍾意嘅寵物',emoji:'🐵🐰🦁🐘',bg:'#FFD6E8',color:'#FF5A8A',spell:'PET',lines:[['I’d like a pet','我想養一隻寵物'],['What will it be?','你揀咗邊隻？'],['I love them all!','我全部都鍾意！'],['Which one do YOU like?','你最鍾意邊一隻？']],vocab:[['love','鍾意','love'],['all','全部','all'],['you','你','you']],quizQ:'你最鍾意邊一隻寵物？',quiz:['🐵 Monkey','🐰 Rabbit','🦁 Lion','🐘 Elephant'],quizAns:-1,teacher:'完咗之後，問小朋友：Which pet do you like? 引導佢答：I like the monkey / rabbit / lion / elephant!'}
 ];
-var idx=0, stars=0;
+var idx=0;
 function say(text,rate){
-  try{
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang='en-US'; u.rate=rate||0.85; u.pitch=1.1;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+  try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate||0.85; u.pitch=1.1; window.speechSynthesis.speak(u); }catch(e){}
 }
 function showTab(t){
   document.getElementById('storyTab').style.display=(t==='story'?'block':'none');
@@ -156,23 +152,18 @@ function render(){
     var quizHtml='<div class="quiz"><h4>🤔 考下你：'+p.quizQ+'</h4><div>';
     for(var q=0;q<p.quiz.length;q++) quizHtml+='<button onclick="checkQuiz('+q+','+p.quizAns+',this)">'+p.quiz[q]+'</button>';
     quizHtml+='</div><p id="quizMsg" style="font-size:13px;color:#666;margin-top:6px">㩒一個答案試下！</p></div>';
-    // 1. 拼字
     var letters='';
     for(var l=0;l<p.spell.length;l++) letters+='<b id="lt'+l+'">'+p.spell[l]+'</b>';
-    var spellHtml='<div class="spell"><b>🔤 逐個字母拼字 Spelling</b><div class="letters">'+letters+'</div><div>'+p.spell+' = '+p.cn+'</div><button onclick="spellWord(\''+p.spell+'\')">▶️ 逐個字母拼</button><button onclick="say(\''+p.animal+'\')" style="background:#FF5A8A">🔊 成個字讀一次</button><p style="font-size:11px;color:#888;margin-top:6px">拼完會逐個字母變黃色，家長可以同小朋友一齊嗌</p></div>';
-    // 2. 跟讀
-    var listenHtml='<div class="listen"><div class="mic">🎤</div><b>跟我讀 Follow Me</b><p style="font-size:13px;color:#666;margin:6px 0">試下讀：<b style="color:#FF5A8A">'+p.animal+'</b></p><button onclick="startListen(\''+p.animal+'\')">🎤 㩒我開始錄音</button><div class="stars" id="starsBox">'+getStars()+'</div><p id="listenMsg" style="font-size:12px;color:#888">㩒掣 → 對住電話講 → 讀啱有星星 ⭐</p></div>';
+    var spellHtml='<div class="spell"><b>🔤 逐個字母拼字 Spelling</b><div class="letters">'+letters+'</div><div>'+p.spell+' = '+p.cn+'</div><button onclick="spellWord(\''+p.spell+'\')">▶️ 逐個字母拼</button><button onclick="say(\''+p.animal+'\')" style="background:#FF5A8A">🔊 成個字讀一次</button></div>';
     h+='<div class="page show"><div class="animal-box" style="background:'+p.bg+'"><div class="big">'+p.emoji+'</div><h3 style="color:'+p.color+'">'+p.animal+'</h3><small>'+p.cn+'</small></div>';
     h+='<div class="story">'+linesHtml+'</div>';
     h+='<p class="zh">👆 㩒任何一個英文單字，就會讀返嗰個字。</p>';
-    h+=spellHtml; h+=listenHtml;
+    h+=spellHtml;
     h+='<div class="vocab">'+vocabHtml+'</div>'+quizHtml;
     h+='<div class="teacher"><b>👩‍🏫 家長點講呢頁：</b><br>'+p.teacher+'</div></div>';
   }
   document.getElementById('book').innerHTML=h;
 }
-function getStars(){ if(stars===0) return '☆☆☆ 仲未有星星，加油！'; if(stars===1) return '⭐☆☆ 好叻，繼續！'; if(stars===2) return '⭐⭐☆ 差 1 粒就滿分！'; return '⭐⭐⭐ 滿分！你係英文小高手！'; }
-// 1. 拼字：用 setTimeout 逐個嚟，唔用 async / while
 function spellWord(word){
   var letters=document.querySelectorAll('.spell .letters b');
   for(var i=0;i<word.length;i++){
@@ -181,44 +172,11 @@ function spellWord(word){
         for(var j=0;j<letters.length;j++) letters[j].className='';
         if(letters[k]) letters[k].className='on';
         say(word[k],0.7);
-        if(k===word.length-1){
-          setTimeout(function(){ say(word,0.8); for(var j2=0;j2<letters.length;j2++) letters[j2].className='on'; },900);
-        }
+        if(k===word.length-1){ setTimeout(function(){ say(word,0.8); for(var j2=0;j2<letters.length;j2++) letters[j2].className='on'; },900); }
       },k*900);
     })(i);
   }
 }
-// 2. 跟讀：用 SpeechRecognition，讀啱就加星
-function startListen(target){
-  var msg=document.getElementById('listenMsg');
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ msg.textContent='⚠️ 呢個瀏覽器唔支援錄音，請用 Chrome / Safari 試下。家長可以自己聽，啱就㩒下面「家長俾星」'; 
-    //  fallback：家長手動俾星
-    msg.innerHTML+='<br><button onclick="giveStar()" style="margin-top:8px;border:0;background:#FFD93D;border-radius:999px;padding:8px 14px;font-weight:800">⭐ 家長俾星</button>';
-    return;
-  }
-  try{
-    var rec=new SR(); rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
-    msg.textContent='🎤 錄緊音... 請講：'+target;
-    rec.start();
-    rec.onresult=function(e){
-      var heard=e.results[0][0].transcript||'';
-      var clean=heard.toLowerCase().replace(/[^a-z]/g,'');
-      var want=target.toLowerCase().replace(/[^a-z]/g,'');
-      if(clean.indexOf(want)>=0 || want.indexOf(clean)>=0 || clean.length>=3){
-        stars++; if(stars>3) stars=3;
-        document.getElementById('starsBox').textContent=getStars();
-        msg.textContent='🎉 聽到你講「'+heard+'」，啱晒！+1 粒星！';
-        say('Great job! '+target);
-      }else{
-        msg.textContent='聽到「'+heard+'」，差少少，再試一次：'+target;
-        say('Try again. '+target);
-      }
-    };
-    rec.onerror=function(){ msg.textContent='錄唔到，試下再㩒一次，或者叫家長俾星。'; };
-  }catch(e){ msg.textContent='錄音出錯，試下重新整理。'; }
-}
-function giveStar(){ stars++; if(stars>3) stars=3; document.getElementById('starsBox').textContent=getStars(); document.getElementById('listenMsg').textContent='⭐ 家長俾咗 1 粒星！好叻！'; }
 function go(d){ idx+=d; if(idx<0) idx=0; if(idx>=PAGES.length) idx=PAGES.length-1; render(); window.scrollTo(0,0); }
 function goTo(i){ idx=i; render(); window.scrollTo(0,0); }
 function readPage(){
@@ -235,21 +193,38 @@ function checkQuiz(pick,ans,el){
   if(pick===ans){ el.className='ok'; msg.textContent='🎉 啱晒！叻到爆！'; say('Great job!'); }
   else{ el.className='no'; msg.textContent='❌ 唔係呢隻，再試下！'; say('Try again!'); }
 }
-// 3. Worksheet
+/* Worksheet - 全改做 配對英文字 + 圖畫 */
 function renderWS(){
   document.getElementById('wsBox').innerHTML=
-  '<h3>✏️ I\'d Like A Pet - Worksheet</h3><p>姓名：__________ &nbsp; 日期：__________ &nbsp; ⭐ 星星：___ / 3</p>'+
-  '<b style="font-size:14px">A. 聽完故事，寫返個英文名：</b>'+
-  '<div class="ws-row"><span class="e">🐵</span><div class="q"><b>馬騮</b><br>我會 giggle 同你笑</div><input placeholder="寫英文"></div>'+
-  '<div class="ws-row"><span class="e">🐰</span><div class="q"><b>兔仔</b><br>我好 soft 同 furry</div><input placeholder="寫英文"></div>'+
-  '<div class="ws-row"><span class="e">🦁</span><div class="q"><b>獅子</b><br>我好 brave，會玩 chase</div><input placeholder="寫英文"></div>'+
-  '<div class="ws-row"><span class="e">🐘</span><div class="q"><b>大笨象</b><br>我係 small baby</div><input placeholder="寫英文"></div>'+
-  '<b style="font-size:14px">B. 配對：將左邊連去右邊（打印出嚟用筆連）</b>'+
-  '<div class="ws-match"><div><b>🐵</b>Monkey<br><b>🐰</b>Rabbit</div><div><b>獅子</b>______<br><b>大笨象</b>______<br><b>馬騮</b>______<br><b>兔仔</b>______</div></div>'+
-  '<b style="font-size:14px;display:block;margin-top:10px">C. 拼字：寫返啲字母</b>'+
-  '<div class="ws-row"><span class="e">🦁</span><div class="q"><b>L _ O N</b><br>Lion 獅子</div><input placeholder="填字母"></div>'+
-  '<div class="ws-row"><span class="e">🐰</span><div class="q"><b>R _ B B _ T</b><br>Rabbit 兔仔</div><input placeholder="填字母"></div>'+
-  '<p style="margin-top:10px">D. 我最鍾意：☐ Monkey ☐ Rabbit ☐ Lion ☐ Elephant<br>因為：_________________________________</p>';
+  '<h3>✏️ I\'d Like A Pet - Worksheet</h3><p class="sub">Match the WORD to the PICTURE · 配對英文字同圖畫<br>姓名 Name：__________ &nbsp; 日期 Date：__________</p>'+
+  '<h4>Part A · 連線配對 Match</h4><p>用筆將左邊圖畫連去右邊啱嘅英文字。左邊打亂咗順序，右邊都打亂咗，要睇清楚！</p>'+
+  '<div class="match-box">'+
+    '<div class="match-col">'+
+      '<div class="match-item"><span class="pic">🐰</span><span class="dot"></span></div>'+
+      '<div class="match-item"><span class="pic">🐘</span><span class="dot"></span></div>'+
+      '<div class="match-item"><span class="pic">🐵</span><span class="dot"></span></div>'+
+      '<div class="match-item"><span class="pic">🦁</span><span class="dot"></span></div>'+
+    '</div>'+
+    '<div class="match-col">'+
+      '<div class="match-item word">LION<small>•</small></div>'+
+      '<div class="match-item word">MONKEY<small>•</small></div>'+
+      '<div class="match-item word">ELEPHANT<small>•</small></div>'+
+      '<div class="match-item word">RABBIT<small>•</small></div>'+
+    '</div>'+
+  '</div>'+
+  '<h4>Part B · 睇圖圈字 Circle the Word</h4><p>睇下幅圖，圈返啱嘅英文字。</p>'+
+  '<div class="ws-row"><span class="e">🐵</span><div class="q"><b>呢隻係咩？</b><div class="circle-row"><span>Monkey</span><span>Rabbit</span><span>Lion</span></div></div></div>'+
+  '<div class="ws-row"><span class="e">🐰</span><div class="q"><b>呢隻係咩？</b><div class="circle-row"><span>Elephant</span><span>Rabbit</span><span>Monkey</span></div></div></div>'+
+  '<div class="ws-row"><span class="e">🦁</span><div class="q"><b>呢隻係咩？</b><div class="circle-row"><span>Rabbit</span><span>Lion</span><span>Elephant</span></div></div></div>'+
+  '<div class="ws-row"><span class="e">🐘</span><div class="q"><b>呢隻係咩？</b><div class="circle-row"><span>Lion</span><span>Monkey</span><span>Elephant</span></div></div></div>'+
+  '<h4>Part C · 睇圖寫字 Write the Word</h4><p>睇下幅圖，寫返個英文字（家長可以先遮住上面，等小朋友自己寫）。</p>'+
+  '<div class="ws-row"><span class="e">🐵</span><div class="q"><b>___ ___ ___ ___ ___ ___</b><br>提示：M _ N K _ Y</div></div>'+
+  '<div class="ws-row"><span class="e">🐰</span><div class="q"><b>___ ___ ___ ___ ___ ___</b><br>提示：R _ B B _ T</div></div>'+
+  '<div class="ws-row"><span class="e">🦁</span><div class="q"><b>___ ___ ___ ___</b><br>提示：L _ O N</div></div>'+
+  '<div class="ws-row"><span class="e">🐘</span><div class="q"><b>___ ___ ___ ___ ___ ___ ___ ___</b><br>提示：E L _ P H _ N T</div></div>'+
+  '<h4>Part D · 我最鍾意 My Favourite</h4><p>畫返你最鍾意嗰隻寵物，再寫返個英文名。</p>'+
+  '<div style="border:2px dashed #FF5A8A;border-radius:12px;height:90px;display:flex;align-items:center;justify-content:center;color:#AAA;font-size:13px">喺度畫畫 ✏️ Draw your favourite pet here</div>'+
+  '<p style="margin-top:8px;text-align:center;font-size:14px;color:#333">My favourite pet is ________________ !</p>';
 }
 render();
 </script>
